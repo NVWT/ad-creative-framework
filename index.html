@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ad Creative Framework</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: 'Creato Display';
+  src: url('https://fonts.cdnfonts.com/s/64909/CreatoDisplay-Black.woff') format('woff');
+  font-weight: 900;
+}
+
+:root {
+  --bg: #ffffff;
+  --bg-s: #f7f7f7;
+  --bg-ss: #efefef;
+  --text: #111111;
+  --text2: #555555;
+  --text3: #888888;
+  --border: rgba(0,0,0,0.09);
+  --border2: rgba(0,0,0,0.16);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Creato Display', sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.015em;
+}
+
+h1 { font-size: clamp(2.5rem, 5vw, 3.75rem); line-height: 1.02; letter-spacing: -0.025em; }
+h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); line-height: 1.08; }
+h3 { font-size: 1.125rem; line-height: 1.25; letter-spacing: -0.005em; }
+h4 { font-size: 0.875rem; line-height: 1.3; }
+
+.eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text3);
+}
+
+.label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text2);
+}
+
+.wrap {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* HERO */
+.hero {
+  padding: 5rem 2rem 3.5rem;
+  background: var(--bg-s);
+  border-bottom: 1px solid var(--border);
+}
+.hero .wrap { padding: 0 2rem; }
+.hero .eyebrow { margin-bottom: 1.25rem; }
+.hero h1 { margin-bottom: 1.25rem; max-width: 760px; }
+.hero h1 span {
+  text-decoration: underline;
+  text-decoration-thickness: 4px;
+  text-underline-offset: 6px;
+}
+.hero p {
+  font-size: 1rem;
+  color: var(--text2);
+  max-width: 600px;
+  line-height: 1.55;
+}
+
+.hero-meta {
+  display: flex;
+  gap: 2.5rem;
+  margin-top: 2.5rem;
+  flex-wrap: wrap;
+}
+.hero-meta-item .label { display: block; margin-bottom: 0.25rem; }
+.hero-meta-item .val {
+  font-family: 'Creato Display', sans-serif;
+  font-weight: 900;
+  font-size: 1.0625rem;
+}
+
+/* THE FLOW INDEX */
+.flow-index {
+  padding: 3rem 2rem;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.flow-index .label-row { margin-bottom: 1.25rem; }
+.flow-steps {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.flow-step {
+  padding: 1.25rem 1rem;
+  border-right: 1px solid var(--border);
+  text-align: left;
+  background: var(--bg);
+}
+.flow-step:last-child { border-right: none; }
+.flow-step .num {
+  font-family: 'Creato Display', sans-serif;
+  font-weight: 900;
+  font-size: 1rem;
+  color: var(--text3);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+.flow-step .name {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+/* STEPS */
+section.step {
+  padding: 5rem 2rem;
+  border-bottom: 1px solid var(--border);
+}
+section.step.even {
+  background: var(--bg-s);
+}
+
+.step-head {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+  align-items: start;
+}
+
+.step-num {
+  font-family: 'Creato Display', sans-serif;
+  font-weight: 900;
+  font-size: 3.25rem;
+  line-height: 0.9;
+  color: var(--text);
+}
+
+.step-head-content .eyebrow { margin-bottom: 0.5rem; }
+.step-head-content h2 { margin-bottom: 0.75rem; max-width: 720px; }
+.step-head-content .lead {
+  color: var(--text2);
+  font-size: 1rem;
+  max-width: 620px;
+  line-height: 1.55;
+}
+
+/* INPUT/OUTPUT/RULE bar */
+.io-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.io-cell {
+  padding: 1rem 1.125rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.io-cell .label { display: block; margin-bottom: 0.375rem; }
+.io-cell .val {
+  font-size: 0.875rem;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* TASKS BLOCK */
+.tasks {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 2rem;
+}
+.tasks .label { display: block; margin-bottom: 1.25rem; }
+
+.task-list {
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+}
+
+.task {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 0.875rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.task:last-child { border-bottom: none; padding-bottom: 0; }
+
+.task-check {
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--text);
+  border-radius: 4px;
+  margin-top: 2px;
+}
+
+.task-body strong {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--text);
+  margin-bottom: 0.25rem;
+}
+.task-body p {
+  font-size: 0.8125rem;
+  color: var(--text2);
+  line-height: 1.5;
+}
+
+/* FORMAT MENU (Step 4) */
+.format-block {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.format-block:last-child { margin-bottom: 0; }
+
+.format-block-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.5rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.format-block h3 { font-size: 1.25rem; }
+
+.format-block .when {
+  font-size: 0.75rem;
+  color: var(--text3);
+}
+
+.format-block .desc {
+  color: var(--text2);
+  font-size: 0.875rem;
+  margin-bottom: 1.25rem;
+  line-height: 1.55;
+  max-width: 620px;
+}
+
+.concepts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.625rem;
+}
+
+.concept-pill {
+  background: var(--bg-s);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 0.75rem 1rem;
+}
+.concept-pill .name {
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--text);
+  display: block;
+  margin-bottom: 0.125rem;
+}
+.concept-pill .use {
+  font-size: 0.75rem;
+  color: var(--text3);
+  line-height: 1.4;
+}
+
+/* FUNNEL TONE GUIDE */
+.funnel-tone {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+.funnel-tone-cell {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+.funnel-tone-cell .tag {
+  display: inline-block;
+  font-family: 'Creato Display', sans-serif;
+  font-weight: 900;
+  font-size: 0.75rem;
+  padding: 0.25rem 0.625rem;
+  background: var(--text);
+  color: #fff;
+  border-radius: 4px;
+  margin-bottom: 0.875rem;
+}
+.funnel-tone-cell h4 { margin-bottom: 0.5rem; font-size: 0.9375rem; }
+.funnel-tone-cell .who {
+  font-size: 0.75rem;
+  color: var(--text3);
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+.funnel-tone-cell .focus {
+  font-size: 0.8125rem;
+  color: var(--text2);
+  line-height: 1.55;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+.funnel-tone-cell .focus strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* QA CHECKLIST */
+.checklist {
+  display: grid;
+  gap: 0.625rem;
+}
+.check-item {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 1rem;
+  padding: 1.125rem 1.5rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  align-items: start;
+}
+.check-num {
+  font-family: 'Creato Display', sans-serif;
+  font-weight: 900;
+  font-size: 1.125rem;
+  line-height: 1.3;
+  color: var(--text);
+}
+.check-body p:first-child {
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+.check-body .why {
+  font-size: 0.8125rem;
+  color: var(--text3);
+  line-height: 1.5;
+}
+
+.gate {
+  margin-top: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--text);
+  color: #fff;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.gate strong { font-weight: 600; }
+
+/* NAMING */
+.naming-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 2rem;
+}
+.naming-pattern {
+  font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
+  font-size: 0.875rem;
+  background: var(--bg-ss);
+  padding: 1rem 1.25rem;
+  border-radius: 9px;
+  margin: 1rem 0 1.5rem;
+  word-break: break-all;
+  line-height: 1.6;
+}
+.naming-pattern .seg { color: var(--text); font-weight: 600; }
+.naming-pattern .sep { color: var(--text3); }
+.naming-legend {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem 2rem;
+  font-size: 0.8125rem;
+}
+.naming-legend dt {
+  font-family: 'SF Mono', monospace;
+  font-weight: 600;
+  color: var(--text);
+}
+.naming-legend dd {
+  color: var(--text2);
+  margin-bottom: 0.5rem;
+  line-height: 1.45;
+}
+.naming-example {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+.naming-example .label { display: block; margin-bottom: 0.5rem; }
+.naming-example code {
+  font-family: 'SF Mono', monospace;
+  font-size: 0.8125rem;
+  background: var(--bg-s);
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  display: inline-block;
+  word-break: break-all;
+}
+
+/* TESTING */
+.test-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+.test-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+.test-card h3 { margin-bottom: 0.5rem; font-size: 1rem; }
+.test-card p {
+  font-size: 0.875rem;
+  color: var(--text2);
+  line-height: 1.55;
+}
+
+/* FOOTER */
+footer {
+  padding: 4rem 2rem;
+  background: var(--text);
+  color: #fff;
+}
+footer .wrap { padding: 0 2rem; }
+footer .eyebrow { color: rgba(255,255,255,0.5); margin-bottom: 1rem; }
+footer h2 { color: #fff; max-width: 640px; margin-bottom: 1rem; }
+footer p { color: rgba(255,255,255,0.7); max-width: 540px; font-size: 0.9375rem; }
+footer .sig {
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255,255,255,0.15);
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.5);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* PRINT */
+@media print {
+  body { font-size: 11pt; }
+  section.step { padding: 2rem 1rem; page-break-inside: avoid; }
+  .hero, .flow-index { padding: 2rem 1rem; }
+  .check-item, .funnel-tone-cell, .format-block, .tasks { page-break-inside: avoid; }
+  footer { background: var(--bg-s); color: var(--text); }
+  footer h2, footer p, footer .eyebrow, footer .sig { color: var(--text2); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 760px) {
+  .flow-steps { grid-template-columns: repeat(2, 1fr); }
+  .flow-step { border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .io-bar { grid-template-columns: 1fr; }
+  .funnel-tone { grid-template-columns: 1fr; }
+  .test-grid { grid-template-columns: 1fr; }
+  .concepts-grid { grid-template-columns: 1fr; }
+  .naming-legend { grid-template-columns: 1fr; }
+  .step-head { grid-template-columns: 1fr; gap: 1rem; }
+  .step-num { font-size: 2.5rem; }
+  section.step { padding: 3.5rem 1.5rem; }
+  .hero { padding: 3.5rem 1.5rem 2.5rem; }
+  .wrap, .hero .wrap, footer .wrap { padding: 0 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Performance Marketing · Internal Framework</div>
+    <h1>The Ad Creative <span>Framework</span></h1>
+    <p>Seven steps. One direction. Every paid ad goes through this — in order — before it ships.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="label">Owner</span>
+        <span class="val">Nick</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="label">Applies to</span>
+        <span class="val">Freshtape · Wetaxus · MOVE</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="label">Channel</span>
+        <span class="val">Meta Ads</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="label">Version</span>
+        <span class="val">v1.1</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- THE FLOW INDEX -->
+<section class="flow-index">
+  <div class="wrap">
+    <div class="label label-row">The flow — left to right</div>
+    <div class="flow-steps">
+      <div class="flow-step"><span class="num">01</span><span class="name">Audience</span></div>
+      <div class="flow-step"><span class="num">02</span><span class="name">Funnel phase</span></div>
+      <div class="flow-step"><span class="num">03</span><span class="name">Format</span></div>
+      <div class="flow-step"><span class="num">04</span><span class="name">Concept</span></div>
+      <div class="flow-step"><span class="num">05</span><span class="name">Build</span></div>
+      <div class="flow-step"><span class="num">06</span><span class="name">QA Gate</span></div>
+      <div class="flow-step"><span class="num">07</span><span class="name">Ship &amp; Test</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 01 — AUDIENCE -->
+<section class="step">
+  <div class="wrap">
+    <div class="step-head">
+      <div class="step-num">01</div>
+      <div class="step-head-content">
+        <div class="eyebrow">Step 01 — Audience</div>
+        <h2>Define the person before anything else.</h2>
+        <p class="lead">No funnel phase, no format, no hook — none of it makes sense until you know who you're talking to. Most under-performing ads were built without a clear persona.</p>
+      </div>
+    </div>
+
+    <div class="io-bar">
+      <div class="io-cell">
+        <span class="label">Input</span>
+        <span class="val">Product or offer</span>
+      </div>
+      <div class="io-cell">
+        <span class="label">Output</span>
+        <span class="val">One specific persona — written like a real human</span>
+      </div>
+      <div class="io-cell">
+        <span class="label">Rule</span>
+        <span class="val">One persona per ad. No "segments."</span>
+      </div>
+    </div>
+
+    <div class="tasks">
+      <span class="label">Fill in before moving on</span>
+      <ul class="task-list">
+        <li class="task">
+          <div class="task-check"></div>
+          <div class="task-body">
+            <strong>Persona / ICP</strong>
+            <p>One specific person, not a demographic. Name, age, context. "32yo founder wearing WHOOP" — not "biohackers 25–40."</p>
+          </div>
+        </li>
+        <li class="task">
+          <div class="task-check"></div>
+          <div class="task-body">
+            <strong>Desire</strong>
+            <p>What they actually want. The outcome they'd pay for if it were guaranteed.</p>
+          </div>
+        </li>
+        <li class="task">
+          <div class="task-check"></div>
+          <div class="task-body">
+            <strong>Pain</strong>
+            <p>What's blocking them from getting it. The friction, the failed attempts, the symptom they Google at 2am.</p>
+          </div>
+        </li>
+        <li class="task">
+          <div class="task-check"></div>
+          <div class="task-body">
+            <strong>Emotion</strong>
+            <p>What they feel about the pain — frustrated, embarrassed, resigned, hopeful. This dictates tone of voice.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 02 — FUNNEL PHASE -->
+<section class="step even">
+  <div class="wrap">
+    <div class="step-head">
+      <div class="step-num">02</div>
+      <div class="step-head-content">
+        <div class="eyebrow">Step 02 — Funnel Phase</div>
+        <h2>Where is this person in the journey?</h2>
+        <p class="lead">Funnel phase changes <em>what you say</em> — not what format you use. A 30-second talking head can be TOF or BOF depending on the message. Pick the phase based on where the audience is, not the asset you have.</p>
+      </div>
+    </div>
+
+    <div class="io-bar">
+      <div class="io-cell">
+        <span class="label">Input</span>
+        <span class="val">Persona from Step 01</span>
+      </div>
+      <div class="io-cell">
+        <span class="label">Output</span>
+        <span class="val">TOF, MOF, or BOF</span>
+      </div>
+      <div class="io-cell">
+        <span class="label">Rule</span>
+        <span class="val">Phase = where the audience is, not what asset you have</span>
+      </div>
+    </div>
+
+    <div class="funnel-tone">
+      <div class="funnel-tone-cell">
+        <span class="tag">TOF</span>
+        <h4>Unaware · new eyes</h4>
+        <p class="who">They don't know you. They may not know they have the problem yet.</p>
+        <div class="focus">
+          <strong>Job of the ad:</strong> stop the scroll, name the pain, make them recognize themselves.
+        </div>
+      </div>
+      <div class="funnel-tone-cell">
+        <span class="tag">MOF</span>
+        <h4>Problem-aware · shopping</h4>
+        <p class="who">They know the problem. They're comparing solutions and brands.</p>
+        <div class="focus">
+          <strong>Job of the ad:</strong> differentiate, build trust, earn the click to a deeper page.
+        </div>
+      </div>
+      <div class="funnel-tone-cell">
+        <span class="tag">BOF</span>
+        <h4>Product-aware · on the fence</h4>
+        <p class="who">They know you. They've visited the site, added to cart, hesitated.</p>
+        <div class="focus">
+          <strong>Job of the ad:</strong> remove friction, prove the result, close the sale.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 03 — FORMAT -->
+<section class="step">
+  <div class="wrap">
+    <div class="step-head">
+      <div class="step-num">03</div>
+      <div class="step-head-content">
+        <div class="eyebrow">Step 03 — Format</div>
+        <h2>Pick the container — independent of funnel phase.</h2>
+        <p class="lead">Format is chosen based on what the message needs, what the persona consumes, and what you can actually produce well. Any format can work at any funnel stage — what changes is the <em>script</em>, not the container.</p>
+      </div>
+    </div>
+
+    <div class="io-bar">
+      <div class="io-cell">
+        <span class="label">Input</span>
+        <span class="val">Persona + Funnel phase + Production reality</span>
+      </div>
+      <div class="io-cell">
+        <span class="label">Output</span>
+        <span class="val">Video, Static, or VSL</span>
+      </div>
+      <div class="io-cell">
+        <span class="label">Rule</span>
+        <span class="val">One format per ad. Pick what the message needs.</span>
+      </div>
+    </div>
+
+    <div class="tasks">
+      <span class="label">Pick exactly one</span>
+      <ul class="task-list">
+        <li class="task">
+          <div class="task-check"></div>
+          <div class="task-body">
+            <strong>Video</strong>
+            <p>Use when the message needs motion, demonstration, voice, or storytelling. Best for emotional pulls and complex value props. Works across all three funnel phases.</p>
+          </div>
+        </li>
+        <li class="task">
+          <div class="task-check"></div>
+          <div class="task-body">
+            <strong>Static</strong>
+            <p>Use when the message is one strong idea that lives in a single frame — a comparison, a result, a price, a headline. Fastest to produce. Works across all three funnel phases.</p>
+          </div>
+        </li>
+        <li class="task">
+          <div class="task-check"></div>
+          <div class="task-body">
+            <strong>VSL</strong>
+            <p>Long-form video sales letter. Use when the offer is complex, high-ticket, or requires belief-building. Mainly TOF and MOF, occasionally BOF for re-engagement.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 04 — CONCEPT -->
+<section class="step even">
+  <div class="wrap">
+    <div class="step-head">
+      <div class="step-num">04</div>
+      <div class="step-head-content">
+        <div class="eyebrow">Step 04 — Concept</div>
+        <h2>Pick the angle within the chosen format.</h2>
+        <p class="lead">The concept is the creative idea — the specific way you'll execute the format. Browse the menu for the format you picked. One concept per ad. No combining.</p>
+      </div>
+    </div>
+
+    <div class="io-bar">
+      <div class="io-cell">
+        <span class="label">Input</span>
+        <span class="val">Format from Step 03 + persona/pain</span>
+      </div>
+      <div class="io-cell">
+        <span class="label">Output</span>
+        <span class="val">One named concept</span>
+      </div>
+      <div class="io-cell">
+        <span class="label">Rule</span>
+        <span class="val">Concept ties back to the pain. No "let's combine two."</span>
+      </div>
+    </div>
+
+    <div class="format-block">
+      <div class="format-block-head">
+        <h3>If Video →</h3>
+        <span class="when">5 concepts</span>
+      </div>
+      <p class="desc">Each concept is a distinct shooting style and narrative structure.</p>
+      <div class="concepts-grid">
+        <div class="concept-pill">
+          <span class="name">Selfie</span>
+          <span class="use">Phone-held POV, raw, low-production. Highest authenticity. Strong for personal pain stories.</span>
+        </div>
+        <div class="concept-pill">
+          <span class="name">Talking Head</span>
+          <span class="use">Person to camera, structured script. Best for founder voice, expert claims, education.</span>
+        </div>
+        <div class="concept-pill">
+          <span class="name">UGC / ASMR</span>
+          <span class="use">User-generated style, sensory-heavy. Strong for product experience and silent-feed performance.</span>
+        </div>
+        <div class="concept-pill">
+          <span class="name">Split Screen</span>
+          <span class="use">Two states side by side — before/after, with/without, problem/solution.</span>
+        </div>
+        <div class="concept-pill">
+          <span class="name">POV</span>
+          <span class="use">First-person perspective. Puts the viewer inside the experience or the problem.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="format-block">
+      <div class="format-block-head">
+        <h3>If Static →</h3>
+        <span class="when">3 concepts</span>
+      </div>
+      <p class="desc">One frame, one idea. The image carries the weight; copy reinforces.</p>
+      <div class="concepts-grid">
+        <div class="concept-pill">
+          <span class="name">US vs THEM</span>
+          <span class="use">Comparison frame — your product vs. category alternatives. Strong for differentiation.</span>
+        </div>
+        <div class="concept-pill">
+          <span class="name">Product</span>
+          <span class="use">Product hero shot with key claim. Clean, premium, single focus. Works at any phase.</span>
+        </div>
+        <div class="concept-pill">
+          <span class="name">Review</span>
+          <span class="use">Customer quote or rating as the visual anchor. Borrowed trust, fastest path to credibility.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="format-block">
+      <div class="format-block-head">
+        <h3>If VSL →</h3>
+        <span class="when">1 concept</span>
+      </div>
+      <p class="desc">Long-form has its own structure. The concept is the voice driving it.</p>
+      <div class="concepts-grid">
+        <div class="concept-pill">
+          <span class="name">Voiceover</span>
+          <span class="use">Scripted narration over b-roll and visuals. Story arc: hook → problem → agitate → solution → proof → offer.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 05 — BUILD -->
+<section class="step">
+  <div class="wrap">
+    <div class="step-head">
+      <div class="step-num">05</div>
+      <div class="step-head-content">
+        <div class="eyebrow">Step 05 — Build</div>
+        <h2>Write the five components, in this order.</h2>
+        <p class="lead">Same five components every time. The order matters: the creative comes first, copy follows so it reinforces what the eye already saw.</p>
+      </div>
+    </div>
+
+    <div class="io-bar">
+      <div class="io-cell">
+        <span class="label">Input</span>
+        <span class="val">Persona, funnel phase, format, concept</span>
+      </div>
+      <div class="io-cell">
+        <span class="label">Output</span>
+        <span class="val">Finished ad — visual + copy</span>
+      </div>
+      <div class="io-cell">
+        <span class="label">Rule</span>
+        <span class="val">Write creative first. Copy follows. Never the reverse.</span>
+      </div>
+    </div>
+
+    <div class="tasks">
+      <span class="label">Build in this exact order</span>
+      <ul class="task-list">
+        <li class="task">
+          <div class="task-check"></div>
+          <div class="task-body">
+            <strong>1. Hook</strong>
+            <p>First 3 seconds for video. Top third for static. Pattern interrupt tied directly to the pain from Step 01. Must work silent.</p>
+          </div>
+        </li>
+        <li class="task">
+          <div class="task-check"></div>
+          <div class="task-body">
+            <strong>2. Body</strong>
+            <p>Problem → agitation → solution → proof. Tight. No filler. Length matches funnel phase: TOF longer, BOF shorter.</p>
+          </div>
+        </li>
+        <li class="task">
+          <div class="task-check"></div>
+          <div class="task-body">
+            <strong>3. CTA</strong>
+            <p>One ask. "Shop now" or "Learn more" — pick one. Never two. Matches funnel phase.</p>
+          </div>
+        </li>
+        <li class="task">
+          <div class="task-check"></div>
+          <div class="task-body">
+            <strong>4. Headline + Ad Copy</strong>
+            <p>Written <em>after</em> the creative is locked. Reinforces what the eye already saw — doesn't introduce new ideas.</p>
+          </div>
+        </li>
+        <li class="task">
+          <div class="task-check"></div>
+          <div class="task-body">
+            <strong>5. USPs (ranked)</strong>
+            <p>Max three. The first carries 80% of the weight. The other two support. Cut if there aren't three real ones.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 06 — QA GATE -->
+<section class="step even">
+  <div class="wrap">
+    <div class="step-head">
+      <div class="step-num">06</div>
+      <div class="step-head-content">
+        <div class="eyebrow">Step 06 — QA Gate</div>
+        <h2>Six questions. All six must be yes.</h2>
+        <p class="lead">This is the gate that separates a real framework from a checklist nobody reads. If any answer is no, the ad goes back to Step 05 — not live.</p>
+      </div>
+    </div>
+
+    <div class="checklist">
+      <div class="check-item">
+        <div class="check-num">01</div>
+        <div class="check-body">
+          <p>Does the hook stop the scroll in the first 3 seconds (or top third for static) — without sound?</p>
+          <p class="why">85% of feed views are silent. If the hook needs audio to work, the hook doesn't work.</p>
+        </div>
+      </div>
+      <div class="check-item">
+        <div class="check-num">02</div>
+        <div class="check-body">
+          <p>Is the persona recognizable in the first frame? Would the ICP think "that's me"?</p>
+          <p class="why">Identification beats explanation. The viewer self-selects in under a second.</p>
+        </div>
+      </div>
+      <div class="check-item">
+        <div class="check-num">03</div>
+        <div class="check-body">
+          <p>Is there exactly one CTA?</p>
+          <p class="why">Two CTAs = no CTA. Decision fatigue kills click-through.</p>
+        </div>
+      </div>
+      <div class="check-item">
+        <div class="check-num">04</div>
+        <div class="check-body">
+          <p>Does the copy match the funnel phase? Am I selling to cold traffic with BOF language, or vice versa?</p>
+          <p class="why">Wrong-stage copy is the most common reason CPA explodes on scaled accounts.</p>
+        </div>
+      </div>
+      <div class="check-item">
+        <div class="check-num">05</div>
+        <div class="check-body">
+          <p>Can I name the single variable being tested vs. the previous winner?</p>
+          <p class="why">If you can't name the variable, you can't learn from the result — you're just spending.</p>
+        </div>
+      </div>
+      <div class="check-item">
+        <div class="check-num">06</div>
+        <div class="check-body">
+          <p>Does the landing page mirror the hook and visual?</p>
+          <p class="why">Mismatch between ad and LP kills conversion rate more than bad creative does. Same headline, same image, same promise.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="gate">
+      <strong>The rule:</strong> if any of the six is no, the ad goes back to Step 05. No "we'll fix it after launch." That's where the money leaks.
+    </div>
+  </div>
+</section>
+
+<!-- STEP 07 — SHIP & TEST -->
+<section class="step">
+  <div class="wrap">
+    <div class="step-head">
+      <div class="step-num">07</div>
+      <div class="step-head-content">
+        <div class="eyebrow">Step 07 — Ship &amp; Test</div>
+        <h2>Name it, launch it, learn from it.</h2>
+        <p class="lead">Naming convention locks how the data reads later. Testing protocol locks how you scale winners and kill losers without guessing.</p>
+      </div>
+    </div>
+
+    <div class="io-bar">
+      <div class="io-cell">
+        <span class="label">Input</span>
+        <span class="val">QA-cleared ad</span>
+      </div>
+      <div class="io-cell">
+        <span class="label">Output</span>
+        <span class="val">Named, launched, isolated test</span>
+      </div>
+      <div class="io-cell">
+        <span class="label">Rule</span>
+        <span class="val">One variable per test. Always vs. champion.</span>
+      </div>
+    </div>
+
+    <div class="naming-card" style="margin-bottom: 1.5rem;">
+      <span class="label">Naming pattern (locked — no exceptions)</span>
+      <div class="naming-pattern">
+        <span class="seg">[Funnel]</span><span class="sep">_</span><span class="seg">[Format]</span><span class="sep">_</span><span class="seg">[Concept]</span><span class="sep">_</span><span class="seg">[Hook]</span><span class="sep">_</span><span class="seg">[Persona]</span><span class="sep">_</span><span class="seg">[Iteration]</span>
+      </div>
+
+      <span class="label">Field reference</span>
+      <dl class="naming-legend" style="margin-top: 0.75rem;">
+        <dt>[Funnel]</dt><dd>TOF · MOF · BOF</dd>
+        <dt>[Format]</dt><dd>VID · STAT · VSL</dd>
+        <dt>[Concept]</dt><dd>Selfie · TalkingHead · UGC-ASMR · SplitScreen · POV · USvsTHEM · Product · Review · Voiceover</dd>
+        <dt>[Hook]</dt><dd>Short slug + number (e.g. HookSnore01)</dd>
+        <dt>[Persona]</dt><dd>Short tag (e.g. FounderM30, MomF35)</dd>
+        <dt>[Iteration]</dt><dd>v1, v2, v3 — bumped on every meaningful edit</dd>
+      </dl>
+
+      <div class="naming-example">
+        <span class="label">Example</span>
+        <code>TOF_VID_UGC-ASMR_HookSnore01_FounderM30_v3</code>
+      </div>
+    </div>
+
+    <div class="test-grid">
+      <div class="test-card">
+        <h3>One variable per test</h3>
+        <p>Hook OR format OR persona — never two at once. If two things change and the ad wins, you don't know which thing won.</p>
+      </div>
+      <div class="test-card">
+        <h3>Statistical floor</h3>
+        <p>Minimum €50–100 per ad on low-AOV products, higher on premium. Or 1,000+ impressions. Don't judge before that.</p>
+      </div>
+      <div class="test-card">
+        <h3>3-2-1 iteration</h3>
+        <p>Keep 3 winners alive. Kill 2 losers per round. Launch 1 new test against the current champion every cycle.</p>
+      </div>
+      <div class="test-card">
+        <h3>Hook bank</h3>
+        <p>Every winning hook goes into a doc, tagged by persona and emotion. After 90 days you stop guessing — you remix.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="eyebrow">The rule</div>
+    <h2>No ad ships without clearing all seven steps and all six gates.</h2>
+    <p>Speed comes from discipline, not from skipping steps. The framework is the speed.</p>
+    <div class="sig">
+      <span>Ad Creative Framework · v1.1</span>
+      <span>Nick · 2026</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
